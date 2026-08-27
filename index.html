@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Plan a Date ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 22px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .gif-container img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        input[type="date"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #ffccd5;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input[type="date"]:focus, textarea:focus, select:focus {
+            border-color: #ff4d6d;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background-color: #ff4d6d;
+            color: white;
+            font-weight: bold;
+            transition: background 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #ff758f;
+        }
+        .food-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .food-card {
+            border: 2px solid #ffccd5;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .food-card input {
+            display: none;
+        }
+        .food-card.selected {
+            background-color: #ffe6e6;
+            border-color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- STEP 1: Date Ask -->
+        <div id="step1" class="step active">
+            <div class="gif-container">
+                <img src="https://giphy.com" alt="Cute Gif">
+            </div>
+            <h1>Hey Mehul, when are you free for our special anniversary date? 🗓️❤️</h1>
+            <input type="date" id="datePicker">
+            <button onclick="goNext(2)">Next 🥰</button>
+        </div>
+
+        <!-- STEP 2: Custom Text Message -->
+        <div id="step2" class="step">
+            <div class="gif-container">
+                <img src="https://giphy.com" alt="Cute Gif">
+            </div>
+            <h1>Write a cute message or any plan you have in mind for us! ✍️✨</h1>
+            <textarea id="customMessage" rows="4" placeholder="Type here, Mehul... 😉"></textarea>
+            <button onclick="goNext(3)">Next 🚀</button>
+        </div>
+
+        <!-- STEP 3: Food Options -->
+        <div id="step3" class="step">
+            <div class="gif-container">
+                <img src="https://giphy.com" alt="Cute Gif">
+            </div>
+            <h1>What would you love to eat on our date? 🍕🍔🍦</h1>
+            <div class="food-options">
+                <div class="food-card" onclick="selectFood(this, 'Pizza & Pasta 🍕')">Pizza & Pasta 🍕</div>
+                <div class="food-card" onclick="selectFood(this, 'Burgers & Fries 🍔')">Burgers & Fries 🍔</div>
+                <div class="food-card" onclick="selectFood(this, 'Coffee & Desserts ☕')">Coffee & Desserts ☕</div>
+                <div class="food-card" onclick="selectFood(this, 'Ice Cream 🍦')">Ice Cream 🍦</div>
+            </div>
+            <button onclick="finishPlanning()">Finish Setup 🎉</button>
+        </div>
+
+        <!-- STEP 4: Success Message -->
+        <div id="step4" class="step">
+            <div class="gif-container">
+                <img src="https://giphy.com" alt="Cute Gif">
+            </div>
+            <h1>Yayyy! Our Date is Officially Planned! 😍❤️</h1>
+            <p style="color: #666; font-size: 16px; line-height: 1.6; text-align: left; padding: 10px;" id="summaryText"></p>
+            <button onclick="alert('See you soon, my love! ✨')">Can't Wait! 🥰</button>
+        </div>
+    </div>
+
+    <script>
+        let chosenFood = "";
+
+        function goNext(step) {
+            if (step === 2 && !document.getElementById("datePicker").value) {
+                alert("Please select a date first, Mehul! 🗓️");
+                return;
+            }
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function selectFood(element, food) {
+            document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            chosenFood = food;
+        }
+
+        function finishPlanning() {
+            if (!chosenFood) {
+                alert("Please pick a food option, Mehul! 😋");
+                return;
+            }
+            
+            const date = document.getElementById("datePicker").value;
+            const message = document.getElementById("customMessage").value || "No special message";
+            
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step4').classList.add('active');
+            
+            document.getElementById("summaryText").innerHTML = `
+                <strong>📅 Date Locked:</strong> ${date} <br>
+                <strong>🍔 Food Choice:</strong> ${chosenFood} <br><br>
+                <strong>💌 Message:</strong> <em>"${message}"</em><br><br>
+                <span style="color: #ff4d6d; font-weight: bold; display: block; text-align: center;">Take a screenshot of this and send it to me right now! 😉</span>
+            `;
+        }
+    </script>
+</body>
+</html>
